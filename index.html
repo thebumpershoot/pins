@@ -50,7 +50,7 @@ nav .wrap{display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);ma
 :focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 /* hero */
 .hero{min-height:min(88vh,820px);display:grid;align-items:center;padding-block:clamp(24px,5vw,60px)}
-.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr) minmax(0,.8fr);gap:clamp(16px,3vw,48px);align-items:center}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr) minmax(0,.85fr);gap:clamp(16px,3vw,48px);align-items:center}
 .hero svg{width:100%;height:auto;display:block;overflow:visible}
 .hero .mid{text-align:center}
 .hero .mid p{margin-top:18px;font-size:15px;color:var(--mute)}
@@ -152,11 +152,11 @@ footer.band{padding-block:28px 40px}
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
-  <svg id="hand" viewBox="0 0 300 300" role="img" aria-label="Line drawing of a smiling person wearing a bright enamel pin on their chest"></svg>
+  <svg id="hand" viewBox="0 0 260 310" role="img" aria-label="Line drawing of a little person at a desk, drawing a new pin with a pencil"></svg>
   <div class="mid">
     <h1>small pins,<br>made by hand</h1>
     <p>enamel pins drawn by us, or by you</p>
-    <svg class="scroll-hint bob" viewBox="0 0 28 40" aria-hidden="true"><path class="ln thin" d="M14 4 C10 14 18 22 14 34 M6 26 L14 35 L22 26"/></svg>
+    <svg class="scroll-hint bob" viewBox="0 0 28 66" aria-hidden="true"><path class="ln thin" d="M14 4 C9 20 19 36 14 58 M6 50 L14 59 L22 50"/></svg>
   </div>
   <svg id="jacket" viewBox="0 0 260 310" role="img" aria-label="Line drawing of a little person carrying a giant pin over their head"></svg>
 </div></header>
@@ -299,19 +299,19 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)r
 $('#bagBtn').addEventListener('click',()=>toast(bag?`${bag} pin${bag>1?'s':''} in your bag. checkout isn't built in the concept.`:'your bag is empty'));
 drawShop();setBag();
 
-/* hero: person wearing a pin */
+/* hero: little person drawing a pin at a desk */
 const D=(d,dl,cls='ln')=>`<path class="${cls} draw" pathLength="1" style="--d:${dl}s" d="${d}"/>`;
 $('#hand').innerHTML=
-  `<path class="pop" style="--d:.9s" fill="var(--ink)" d="M96 98 C92 44 208 44 204 98 C190 82 172 76 150 82 C128 76 110 82 96 98 Z"/>`+
-  D('M150 46 C121 46 98 70 98 100 C98 130 121 154 150 154 C179 154 202 130 202 100 C202 70 179 46 150 46 Z',0)+
-  D('M124 108 C129 101 137 101 142 108 M158 108 C163 101 171 101 176 108',.6,'ln thin')+
-  D('M134 126 C142 136 158 136 166 126',.7,'ln thin')+
-  `<circle cx="118" cy="124" r="7" fill="#ff8fb8" opacity=".7" class="pop" style="--d:1s"/><circle cx="182" cy="124" r="7" fill="#ff8fb8" opacity=".7" class="pop" style="--d:1s"/>`+
-  D('M140 154 V170 M160 154 V170',.3,'ln thin')+
-  D('M50 300 C50 214 96 170 150 170 C204 170 250 214 250 300',.2)+
-  D('M128 172 L150 200 L172 172',.5,'ln thin')+
-  at({shape:'circle',base:'#ff4b2b',accent:'#ffd84d',metal:'gold',glyph:'smile'},196,238,58,'pop bob',1.3)+
-  D('M232 200 L244 188 M238 226 L254 224 M226 186 L230 172',1.7,'ln thin');
+  `<path class="pop" style="--d:.9s" fill="var(--ink)" d="M75 161 C74 140 106 140 105 161 C98 155 82 155 75 161 Z"/>`+
+  D('M90 147 C82 147 75 154 75 162 C75 170 82 177 90 177 C98 177 105 170 105 162 C105 154 98 147 90 147 Z',.3)+
+  D('M86 165 L86 167 M98 165 L98 167',.6,'ln thin')+
+  D('M90 177 V232',.5)+
+  D('M90 196 C108 196 122 204 134 214 M90 196 C80 210 84 222 100 226',.7)+
+  D('M128 222 L146 192',.9)+
+  D('M20 234 H240 M40 234 V304 M220 234 V304',.1)+
+  D('M70 304 V262 H110 V304',.2)+
+  at(PINS[1],182,204,56,'pop bob',1.3)+
+  D('M214 168 L222 156 M226 186 L240 182 M182 162 L182 148',1.7,'ln thin');
 
 /* hero: little person carrying a giant pin */
 $('#jacket').innerHTML=
