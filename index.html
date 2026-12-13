@@ -63,12 +63,6 @@ nav .wrap{display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);ma
 .march{stroke-dasharray:2 14;animation:march 1.2s linear infinite}
 @keyframes march{to{stroke-dashoffset:-16}}
 @media(max-width:820px){.who .wrap{grid-template-columns:1fr}}
-/* ticker */
-.ticker{overflow:hidden;border-block:1.5px solid var(--ink);padding:10px 0;white-space:nowrap}
-.ticker div{display:inline-flex;gap:40px;padding-right:40px;font:700 30px/1 Gaegu,cursive;animation:tick 26s linear infinite}
-.ticker span{display:inline-flex;align-items:center;gap:40px}
-.ticker i{width:14px;height:14px;border-radius:50%;background:var(--acc);display:inline-block}
-@keyframes tick{to{transform:translateX(-100%)}}
 /* shop */
 .head{display:flex;align-items:end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,64px)}
 .head p{max-width:30em;font-size:15px}
@@ -158,16 +152,15 @@ footer.band{padding-block:28px 40px}
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
-  <svg id="hand" viewBox="0 0 300 260" role="img" aria-label="Line drawing of a hand pinching a bright enamel pin"></svg>
+  <svg id="hand" viewBox="0 0 300 300" role="img" aria-label="Line drawing of a smiling person wearing a bright enamel pin on their chest"></svg>
   <div class="mid">
     <h1>small pins,<br>made by hand</h1>
     <p>enamel pins drawn by us, or by you</p>
     <svg class="scroll-hint bob" viewBox="0 0 28 40" aria-hidden="true"><path class="ln thin" d="M14 4 C10 14 18 22 14 34 M6 26 L14 35 L22 26"/></svg>
   </div>
-  <svg id="jacket" viewBox="0 0 240 280" role="img" aria-label="Line drawing of a jacket with three pins on it"></svg>
+  <svg id="jacket" viewBox="0 0 260 310" role="img" aria-label="Line drawing of a little person carrying a giant pin over their head"></svg>
 </div></header>
 
-<div class="ticker" aria-hidden="true"><div id="tick"></div><div id="tick2"></div></div>
 
 <section class="band who" id="who"><div class="wrap">
   <div class="txt rv">
@@ -306,29 +299,29 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)r
 $('#bagBtn').addEventListener('click',()=>toast(bag?`${bag} pin${bag>1?'s':''} in your bag. checkout isn't built in the concept.`:'your bag is empty'));
 drawShop();setBag();
 
-/* hero: hand pinching a pin */
+/* hero: person wearing a pin */
 const D=(d,dl,cls='ln')=>`<path class="${cls} draw" pathLength="1" style="--d:${dl}s" d="${d}"/>`;
 $('#hand').innerHTML=
-  D('M18 250 L70 186',0)+D('M78 256 L120 206',.1)+D('M60 196 C76 204 100 212 124 214',.2)+
-  D('M70 186 C70 160 78 140 96 128 C120 112 160 104 196 106 C218 108 222 134 200 138 C176 142 150 140 130 144',.3)+
-  D('M130 144 C150 150 152 166 130 170 M126 170 C144 176 144 190 124 192',.6,'ln thin')+
-  D('M120 206 C150 202 180 192 204 178 C222 168 214 148 196 154 C176 160 156 168 138 170',.5)+
-  D('M188 112 C194 118 196 126 194 132',.9,'ln thin')+
-  at({shape:'circle',base:'#ff4b2b',accent:'#ffd84d',metal:'gold',glyph:'smile'},236,118,92,'pop bob',1.4)+
-  `<g class="ln thin">${D('M232 46 L232 30',1.8,'ln thin')}${D('M266 58 L278 46',1.9,'ln thin')}${D('M200 58 L190 46',2,'ln thin')}</g>`;
+  `<path class="pop" style="--d:.9s" fill="var(--ink)" d="M96 98 C92 44 208 44 204 98 C190 82 172 76 150 82 C128 76 110 82 96 98 Z"/>`+
+  D('M150 46 C121 46 98 70 98 100 C98 130 121 154 150 154 C179 154 202 130 202 100 C202 70 179 46 150 46 Z',0)+
+  D('M124 108 C129 101 137 101 142 108 M158 108 C163 101 171 101 176 108',.6,'ln thin')+
+  D('M134 126 C142 136 158 136 166 126',.7,'ln thin')+
+  `<circle cx="118" cy="124" r="7" fill="#ff8fb8" opacity=".7" class="pop" style="--d:1s"/><circle cx="182" cy="124" r="7" fill="#ff8fb8" opacity=".7" class="pop" style="--d:1s"/>`+
+  D('M140 154 V170 M160 154 V170',.3,'ln thin')+
+  D('M50 300 C50 214 96 170 150 170 C204 170 250 214 250 300',.2)+
+  D('M128 172 L150 200 L172 172',.5,'ln thin')+
+  at({shape:'circle',base:'#ff4b2b',accent:'#ffd84d',metal:'gold',glyph:'smile'},196,238,58,'pop bob',1.3)+
+  D('M232 200 L244 188 M238 226 L254 224 M226 186 L230 172',1.7,'ln thin');
 
-/* hero: jacket with pins */
+/* hero: little person carrying a giant pin */
 $('#jacket').innerHTML=
-  D('M22 92 C44 70 76 58 96 54 L120 82 L144 54 C164 58 196 70 218 92 L226 268 L14 268 Z',.4)+
-  D('M96 54 L86 34 L120 74 L154 34 L144 54',.8)+
-  D('M120 82 L104 150 L120 268 M120 82 L136 150',1)+
-  D('M44 140 H86 V172 H44 Z M154 140 H196 V172 H154 Z',1.2,'ln thin')+
-  `<g fill="var(--ink)" class="pop" style="--d:1.6s"><circle cx="122" cy="180" r="4"/><circle cx="121" cy="212" r="4"/><circle cx="120" cy="244" r="4"/></g>`+
-  at(PINS[3],66,104,48,'pop bob',1.8)+at(PINS[1],174,106,44,'pop bob',2)+at(PINS[5],168,212,46,'pop bob',2.2);
-
-/* ticker */
-const words=['originals','one-offs','limited runs','custom pins','hard enamel','small batches'];
-const tk=words.map(w=>`<span>${w}<i></i></span>`).join('');$('#tick').innerHTML=tk;$('#tick2').innerHTML=tk;
+  at(PINS[0],130,112,170,'pop bob',.2)+
+  `<path class="pop" style="--d:.9s" fill="var(--ink)" d="M115 221 C114 200 146 200 145 221 C138 215 122 215 115 221 Z"/>`+
+  D('M130 207 C122 207 115 214 115 222 C115 230 122 237 130 237 C138 237 145 230 145 222 C145 214 138 207 130 207 Z',.5)+
+  D('M124 225 L124 227 M136 225 L136 227',.8,'ln thin')+
+  D('M130 236 V272',.7)+D('M130 246 C108 242 96 214 100 182 M130 246 C152 242 164 214 160 182',.9)+
+  D('M130 272 L114 304 M130 272 L146 304',1)+
+  D('M88 288 L74 290 M90 272 L78 268 M172 288 L186 290 M170 272 L182 268',1.6,'ln thin');
 
 /* who: dotted trail of pins */
 $('#trail').innerHTML=`<path class="ln thin march" d="M20 260 C90 250 120 170 190 180 C260 190 270 100 340 90 C410 80 430 40 500 30" style="stroke-width:4"/>`+
