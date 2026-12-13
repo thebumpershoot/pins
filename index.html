@@ -152,7 +152,7 @@ footer.band{padding-block:28px 40px}
 </div></nav>
 
 <header class="band hero" id="top"><div class="wrap">
-  <svg id="hand" viewBox="0 0 260 310" role="img" aria-label="Line drawing of a little person at a desk, drawing a new pin with a pencil"></svg>
+  <svg id="hand" viewBox="0 0 260 310" role="img" aria-label="Line drawing of a stick figure holding a giant pencil, sketching a big round pin"></svg>
   <div class="mid">
     <h1>small pins,<br>made by hand</h1>
     <p>enamel pins drawn by us, or by you</p>
@@ -299,19 +299,21 @@ $('#grid').addEventListener('click',e=>{const b=e.target.closest('.add');if(!b)r
 $('#bagBtn').addEventListener('click',()=>toast(bag?`${bag} pin${bag>1?'s':''} in your bag. checkout isn't built in the concept.`:'your bag is empty'));
 drawShop();setBag();
 
-/* hero: little person drawing a pin at a desk */
+/* hero: stick figure sketching a giant pin with a giant pencil */
 const D=(d,dl,cls='ln')=>`<path class="${cls} draw" pathLength="1" style="--d:${dl}s" d="${d}"/>`;
 $('#hand').innerHTML=
-  `<path class="pop" style="--d:.9s" fill="var(--ink)" d="M75 161 C74 140 106 140 105 161 C98 155 82 155 75 161 Z"/>`+
-  D('M90 147 C82 147 75 154 75 162 C75 170 82 177 90 177 C98 177 105 170 105 162 C105 154 98 147 90 147 Z',.3)+
-  D('M86 165 L86 167 M98 165 L98 167',.6,'ln thin')+
-  D('M90 177 V232',.5)+
-  D('M90 196 C108 196 122 204 134 214 M90 196 C80 210 84 222 100 226',.7)+
-  D('M128 222 L146 192',.9)+
-  D('M20 234 H240 M40 234 V304 M220 234 V304',.1)+
-  D('M70 304 V262 H110 V304',.2)+
-  at(PINS[1],182,204,56,'pop bob',1.3)+
-  D('M214 168 L222 156 M226 186 L240 182 M182 162 L182 148',1.7,'ln thin');
+  `<circle cx="155" cy="120" r="56" fill="#ffd84d" class="pop" style="--d:2.2s"/>`+
+  D('M155 54 C191 54 221 84 221 120 C221 156 191 186 155 186 C119 186 89 156 89 120 C89 84 119 54 155 54 Z',.4)+
+  D('M137 108 L137 112 M173 108 L173 112',1.4)+
+  D('M133 136 C145 152 165 152 177 136',1.6)+
+  `<path fill="var(--bg)" d="M40.4 257.2 L87.2 183.9 L102.4 193.5 L55.6 266.8 Z"/><path fill="var(--ink)" d="M87.2 183.9 L108 168 L102.4 193.5 Z" class="pop" style="--d:.8s"/>`+
+  D('M40.4 257.2 L87.2 183.9 L108 168 L102.4 193.5 L55.6 266.8 Z M87.2 183.9 L102.4 193.5 M46.4 247.8 L61.6 257.4',0)+
+  `<path class="pop" style="--d:.9s" fill="var(--ink)" d="M14 205 C13 184 45 184 44 205 C37 199 21 199 14 205 Z"/>`+
+  D('M29 191 C21 191 14 198 14 206 C14 214 21 221 29 221 C37 221 44 214 44 206 C44 198 37 191 29 191 Z',.3)+
+  D('M25 209 L25 211 M37 209 L37 211',.6,'ln thin')+
+  D('M29 221 V264',.5)+D('M29 234 L56 240 M29 244 L66 252',.7)+
+  D('M29 264 L15 300 M29 264 L43 300',.8)+
+  D('M92 160 L82 152 M98 150 L95 138 M86 172 L74 172',1.8,'ln thin');
 
 /* hero: little person carrying a giant pin */
 $('#jacket').innerHTML=
